@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.mentality.glowingmobs.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": ["MinecraftClientMixin", "KeyboardMixin", "GameRendererMixin", "EntityLabelMixin", "LivingLayerMixin", "TextureManagerMixin", "WorldRendererMixin", "RenderPhaseMixin", "BufferRendererMixin", "InGameHudMixin"],
+  "injectors": {"defaultRequire": 1}
+}

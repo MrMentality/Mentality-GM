@@ -1,0 +1,4 @@
+Fabric Resource Loader (v0) 0.11.12+fb82e9d777
+Copyright FabricMC contributors; Apache License 2.0.
+Upstream: https://github.com/FabricMC/fabric
+An unchanged copy is included in META-INF/jars. Its original license is included in that JAR as LICENSE-fabric-resource-loader-v0.

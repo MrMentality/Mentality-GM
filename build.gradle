@@ -1,0 +1,37 @@
+plugins {
+    id 'fabric-loom' version '1.10.5'
+}
+
+group = 'com.mentality.glowingmobs'
+version = '0.8.3'
+base { archivesName = 'MentalityGM' }
+// Use the same static Mixin remapping path as the portable build.
+loom { mixin { useLegacyMixinAp = false } }
+repositories { mavenCentral() }
+dependencies {
+    // Mount mod translations through Fabric's original resource-pack loader.
+    include(modImplementation('net.fabricmc.fabric-api:fabric-resource-loader-v0:0.11.12+fb82e9d777'))
+    minecraft 'com.mojang:minecraft:1.20.1'
+    mappings 'net.fabricmc:yarn:1.20.1+build.10:v2'
+    modImplementation 'net.fabricmc:fabric-loader:0.16.14'
+    // Supplied by Fabric Loader at runtime; declare the compile API explicitly.
+    compileOnly 'io.github.llamalad7:mixinextras-common:0.4.1'
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+    withSourcesJar()
+}
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+test { useJUnitPlatform() }
+processResources {
+    from(rootProject.file('LICENSE'))
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') { expand(version: project.version) }
+}
+tasks.withType(AbstractArchiveTask).configureEach { preserveFileTimestamps = false; reproducibleFileOrder = true }

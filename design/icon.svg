@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>MentalityGM</title>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="#141726" stroke="#333851" stroke-width="2"/>
+  <path d="M22 44V29l13-8h14M79 21h14l13 8v15M106 84v15l-13 8H79M49 107H35l-13-8V84" stroke="#646a8c" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <path d="m27 64 16-19h42l16 19-16 19H43Z" fill="#272d45"/>
+  <path d="m28 63 15-18h21M28 65l15 18h21" stroke="#57ebaa" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M64 45h21l15 18M64 83h21l15-18" stroke="#ff677c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="m52 64 12-12 12 12-12 12Z" fill="#f3f5ff"/>
+  <path d="m60 64 4-4 4 4-4 4Z" fill="#3c4564"/>
+</svg>
