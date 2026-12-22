@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(InGameHud.class)
 abstract class InGameHudMixin {
     @Inject(method = "render", at = @At("TAIL"))
-    private void mentalitygl$drawMarkers(DrawContext context, float tickDelta, CallbackInfo ci) {
+    private void mentalitygm$drawMarkers(DrawContext context, float tickDelta, CallbackInfo ci) {
         MarkerOverlay.drawHud(context);
     }
 }

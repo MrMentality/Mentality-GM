@@ -9,9 +9,9 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.registry.Registries;
 
 /** A visual overlay only: never changes entity flags, teams, effects or server state. */
-public final class MentalityGL implements ClientModInitializer {
+public final class MentalityGM implements ClientModInitializer {
     @Override public void onInitializeClient() {
-        Settings.load(FabricLoader.getInstance().getConfigDir().resolve("mentalitygl.properties"));
+        Settings.loadConfigDir(FabricLoader.getInstance().getConfigDir());
     }
 
     static boolean allowHidden(Entity entity) {

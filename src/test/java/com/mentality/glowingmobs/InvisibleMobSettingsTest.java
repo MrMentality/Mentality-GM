@@ -13,7 +13,7 @@ class InvisibleMobSettingsTest {
     @TempDir Path temp;
 
     @Test void newAndLegacyFilesDoNotOptInOrRewriteOnLoad() throws Exception {
-        Path file=temp.resolve("mentalitygl.properties");
+        Path file=temp.resolve("mentalitygm.properties");
         Settings.load(file);
         assertFalse(Settings.showInvisibleMobs());
         assertFalse(Files.exists(file));
@@ -34,7 +34,7 @@ class InvisibleMobSettingsTest {
     }
 
     @Test void explicitOptInAndOptOutPersistIndependentlyOfRulesAndModes() throws Exception {
-        Path file=temp.resolve("mentalitygl.properties");
+        Path file=temp.resolve("mentalitygm.properties");
         Settings.load(file); Settings.showInvisibleMobs(true);
         Settings.displayMode(Settings.DisplayMode.SHADER);
         Settings.showNames(false); Settings.select(2);
@@ -51,7 +51,7 @@ class InvisibleMobSettingsTest {
     }
 
     @Test void malformedOptInIsNeverTreatedAsPermissionOrOverwritten() throws Exception {
-        Path file=temp.resolve("mentalitygl.properties");
+        Path file=temp.resolve("mentalitygm.properties");
         Settings.load(file);Settings.showInvisibleMobs(true);
         String invalid=Files.readString(file).replace("showInvisibleMobs=true","showInvisibleMobs=yes");
         Files.writeString(file,invalid);Settings.load(file);

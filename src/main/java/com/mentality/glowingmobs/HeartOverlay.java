@@ -24,7 +24,7 @@ final class HeartOverlay {
         return HeartLayout.of(e.getHealth(),e.getMaxHealth(),e.getAbsorptionAmount(),style,e.getWorld().getLevelProperties().isHardcore());
     }
     static String number(HeartLayout.Health h){
-        String text=I18n.translate("mentalitygl.ui.health.exact",HeartLayout.amount(h.current()),HeartLayout.amount(h.max()));
+        String text=I18n.translate("mentalitygm.ui.health.exact",HeartLayout.amount(h.current()),HeartLayout.amount(h.max()));
         return h.absorption()>0?text+" +"+HeartLayout.amount(h.absorption()):text;
     }
     static void draw(DrawContext ctx,net.minecraft.client.font.TextRenderer font,HeartLayout.Health health,HeartLayout.Rect box,String number){

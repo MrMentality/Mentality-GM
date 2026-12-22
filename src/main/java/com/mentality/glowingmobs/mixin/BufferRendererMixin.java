@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.At;
 abstract class BufferRendererMixin {
     @WrapOperation(method = "drawWithGlobalProgramInternal", at = @At(value = "INVOKE",
             target = "Lnet/minecraft/client/gl/VertexBuffer;draw(Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;Lnet/minecraft/client/gl/ShaderProgram;)V"), require = 0)
-    private static void mentalitygl$targetViewport(VertexBuffer vertices, Matrix4f modelView, Matrix4f projection,
+    private static void mentalitygm$targetViewport(VertexBuffer vertices, Matrix4f modelView, Matrix4f projection,
                                                    ShaderProgram shader, Operation<Void> vanilla) {
         if (!RenderCompatibility.inOutlinePhase()) {
             vanilla.call(vertices, modelView, projection, shader);

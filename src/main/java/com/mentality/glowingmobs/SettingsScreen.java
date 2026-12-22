@@ -87,7 +87,7 @@ public final class SettingsScreen extends Screen {
     private static final int PANEL=DeskControl.PAPER, SURFACE=DeskControl.PANEL, LINE=DeskControl.EDGE, TEXT=DeskControl.INK, MUTED=DeskControl.SOFT;
     private static final int[] PALETTE={0x59E391,0xFF606B,0xFFFFFF,0x56B9FF,0xFFBE60,0xAE88FE};
     public SettingsScreen(Screen parent) { super(t("title")); this.parent=parent; }
-    private static Text t(String key,Object... values) {return Text.translatable("mentalitygl.ui."+key,values);}
+    private static Text t(String key,Object... values) {return Text.translatable("mentalitygm.ui."+key,values);}
     private String profileLabel(String name){
         if(!Settings.hasLocalizedTextureTitle(name))return name;
         String local=t("texture.name").getString()+name.substring(Settings.TEXTURE_TEMPLATE.length());

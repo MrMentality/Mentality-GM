@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'com.mentality.glowingmobs'
-version = '0.8.3'
+version = '0.8.4'
 base { archivesName = 'MentalityGM' }
 // Use the same static Mixin remapping path as the portable build.
 loom { mixin { useLegacyMixinAp = false } }

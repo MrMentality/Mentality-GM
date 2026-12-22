@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class SettingsAdditionsTest {
     @TempDir Path temp;
     Path file;
-    @BeforeEach void fresh() {file=temp.resolve("mentalitygl.properties");Settings.load(file);}
+    @BeforeEach void fresh() {file=temp.resolve("mentalitygm.properties");Settings.load(file);}
     @Test void linkedInheritsHighlightButIndependentMayExtendIt() throws Exception {
         assertTrue(Settings.labelRangeLinked());
         assertFalse(Settings.labelIncludes(0,0,0,0,0,1));

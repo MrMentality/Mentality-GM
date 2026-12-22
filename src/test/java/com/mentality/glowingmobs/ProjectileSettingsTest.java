@@ -15,7 +15,7 @@ import static org.junit.jupiter.api.Assertions.*;
 class ProjectileSettingsTest {
     @TempDir Path temp;
     Path file;
-    @BeforeEach void start(){file=temp.resolve("mentalitygl.properties");Settings.load(file);}
+    @BeforeEach void start(){file=temp.resolve("mentalitygm.properties");Settings.load(file);}
 
     @Test void pristineConfigIsUntouchedAndPredictionsDefaultOff(){
         assertFalse(Files.exists(file));assertFalse(Settings.anyProjectileEnabled());assertEquals(0,Settings.projectileCount());

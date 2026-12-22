@@ -16,7 +16,7 @@ abstract class MinecraftClientMixin {
     }
 
     @Inject(method = "hasOutline", at = @At("RETURN"), cancellable = true)
-    private void mentalitygl$includeSelected(Entity entity, CallbackInfoReturnable<Boolean> cir) {
+    private void mentalitygm$includeSelected(Entity entity, CallbackInfoReturnable<Boolean> cir) {
         if (!cir.getReturnValueZ() && MarkerOverlay.nativeColor((MinecraftClient)(Object)this, entity) >= 0)
             cir.setReturnValue(true);
     }

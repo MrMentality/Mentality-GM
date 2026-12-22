@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "mentalitygl",
+  "id": "mentalitygm",
   "version": "${version}",
   "name": "MentalityGM",
   "license": "GPL-3.0-only",
@@ -11,20 +11,23 @@
   "authors": [
     "Mentality"
   ],
-  "icon": "assets/mentalitygl/icon.png",
+  "icon": "assets/mentalitygm/icon.png",
   "description": "Client-side configurable entity highlights, model coloring, and labels for Minecraft.",
   "environment": "client",
   "entrypoints": {
     "client": [
-      "com.mentality.glowingmobs.MentalityGL"
+      "com.mentality.glowingmobs.MentalityGM"
     ]
   },
   "mixins": [
     {
-      "config": "mentalitygl.client.mixins.json",
+      "config": "mentalitygm.client.mixins.json",
       "environment": "client"
     }
   ],
+  "breaks": {
+    "mentalitygl": "*"
+  },
   "depends": {
     "fabricloader": ">=0.16.14",
     "minecraft": "1.20.1",

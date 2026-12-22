@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 abstract class KeyboardMixin {
     @Shadow @Final private MinecraftClient client;
     @Inject(method = "onKey", at = @At("HEAD"), cancellable = true)
-    private void mentalitygl$open(long window, int key, int scanCode, int action, int modifiers, CallbackInfo ci) {
+    private void mentalitygm$open(long window, int key, int scanCode, int action, int modifiers, CallbackInfo ci) {
         if (window == client.getWindow().getHandle() && action == GLFW.GLFW_PRESS && key == GLFW.GLFW_KEY_RIGHT_SHIFT
                 && client.world != null && client.currentScreen == null && client.getOverlay() == null) {
             client.setScreen(new SettingsScreen(null));

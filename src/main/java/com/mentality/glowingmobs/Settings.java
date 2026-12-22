@@ -2,6 +2,13 @@ package com.mentality.glowingmobs;
 
 import java.io.IOException;
 import java.io.Reader;
+import java.io.InputStreamReader;
+import java.io.ByteArrayInputStream;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.nio.file.attribute.DosFileAttributes;
+import java.nio.file.attribute.PosixFilePermission;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.*;
@@ -23,6 +30,7 @@ public final class Settings {
     private static final long FILE_LIMIT = 4L * 1024 * 1024;
     static final String TEXTURE_TEMPLATE="Texture colors";
     private static final List<String> MOB_GROUPS=List.of("passive","hostile","neutral");
+    static final String CONFIG_NAME="mentalitygm.properties", LEGACY_CONFIG_NAME="mentalitygl.properties";
     private static Path file;
     private static volatile State state = defaults();
     private static volatile boolean protectedFile;
@@ -117,18 +125,101 @@ public final class Settings {
         edit(s->{Profile p=s.current();p.groups.put(category,defaultGroupRgb(category));p.textureGroups.add(category);});
     }
 
+    /** New file always wins, even if it is malformed. Legacy fallback is never an edit target. */
+    static synchronized void loadConfigDir(Path directory) {
+        Path current=directory.resolve(CONFIG_NAME).toAbsolutePath(), old=directory.resolve(LEGACY_CONFIG_NAME);
+        if(!Files.notExists(current,LinkOption.NOFOLLOW_LINKS) || Files.notExists(old,LinkOption.NOFOLLOW_LINKS)) {
+            load(current);return;
+        }
+
+        State imported;
+        byte[] bytes;
+        try {
+            bytes=readConfig(old);imported=decodeBytes(bytes);
+            if(!isEditable(old)){
+                if(!Files.notExists(current,LinkOption.NOFOLLOW_LINKS)){load(current);return;}
+                protect(current,imported,"Old configuration is read-only; using it without writing or copying.");return;
+            }
+        } catch(IOException|RuntimeException bad) {
+            if(!Files.notExists(current,LinkOption.NOFOLLOW_LINKS)){load(current);return;}
+            protect(current,null,"Old configuration could not be read safely. It has not been changed.");return;
+        }
+        try {
+            publishCopy(current,bytes);
+        } catch(IOException|UnsupportedOperationException|SecurityException unavailable) {
+            // Another client may have installed the new configuration while we were copying.
+            if(Files.notExists(current,LinkOption.NOFOLLOW_LINKS)){
+                protect(current,imported,"Cannot safely migrate the old configuration. Using it read-only; close the game and copy the file manually if needed.");
+                return;
+            }
+        }
+        load(current);
+    }
+
+    /** Publish only complete bytes, never replace an existing target. COPY/CREATE_NEW directly
+     * to the destination leaves a partial file after a crash. ATOMIC_MOVE alone may replace a
+     * racing destination even without REPLACE_EXISTING. Same-directory hardlink creation makes
+     * the final name appear once, no-replace. No hardlink to the user's ORIGINAL file is made. */
+    static void publishCopy(Path current,byte[] bytes) throws IOException {
+        Path tmp=Files.createTempFile(current.getParent(),"mentalitygm-migrate-",".tmp");
+        try {
+            try(FileChannel ch=FileChannel.open(tmp,StandardOpenOption.WRITE,LinkOption.NOFOLLOW_LINKS)){
+                ByteBuffer buffer=ByteBuffer.wrap(bytes);while(buffer.hasRemaining())ch.write(buffer);ch.force(true);
+            }
+            Files.createLink(current,tmp);
+        } finally {Files.deleteIfExists(tmp);}
+    }
+
+    private static byte[] readConfig(Path path) throws IOException {
+        var attr=Files.readAttributes(path,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);
+        if(!attr.isRegularFile() || attr.size()>FILE_LIMIT)throw new IOException("invalid configuration size or type");
+        byte[] bytes;
+        try(var in=Files.newInputStream(path,LinkOption.NOFOLLOW_LINKS)){
+            bytes=in.readNBytes((int)FILE_LIMIT+1);
+        }
+        var after=Files.readAttributes(path,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);
+        if(!after.isRegularFile() || bytes.length!=attr.size() || bytes.length>FILE_LIMIT || attr.size()!=after.size()
+                || !attr.lastModifiedTime().equals(after.lastModifiedTime()) || !Objects.equals(attr.fileKey(),after.fileKey()))
+            throw new IOException("configuration changed while reading");
+        return bytes;
+    }
+    private static State decodeBytes(byte[] bytes) throws IOException {
+        Properties p=new Properties();
+        try(Reader r=new InputStreamReader(new ByteArrayInputStream(bytes),StandardCharsets.UTF_8.newDecoder())) {p.load(r);}
+        return decode(p);
+    }
+    private static boolean isEditable(Path path) throws IOException {
+        if(!Files.isWritable(path))return false;
+        var views=path.getFileSystem().supportedFileAttributeViews();
+        if(views.contains("posix")){
+            // Even when running as root, respect an explicitly read-only file in a writable directory.
+            var perms=Files.getPosixFilePermissions(path,LinkOption.NOFOLLOW_LINKS);
+            if(!perms.contains(PosixFilePermission.OWNER_WRITE) && !perms.contains(PosixFilePermission.GROUP_WRITE)
+                    && !perms.contains(PosixFilePermission.OTHERS_WRITE))return false;
+        }
+        // Unix filesystems can expose an optional DOS emulation view which is not supported
+        // on every mounted volume. Check the native DOS flag for Windows filesystems.
+        if(!views.contains("posix") && views.contains("dos")
+                && Files.readAttributes(path,DosFileAttributes.class,LinkOption.NOFOLLOW_LINKS).isReadOnly())return false;
+        return true;
+    }
+    private static void protect(Path intended,State valid,String message){
+        file=intended;protectedFile=true;
+        if(valid==null){valid=defaults();valid.enabled=false;}
+        state=valid;
+        Logger.getLogger("MentalityGM").warning(message);
+    }
+
     /** Retain malformed/unknown configurations untouched. A restart after repair re-enables editing. */
     public static synchronized void load(Path path) {
         file=Objects.requireNonNull(path).toAbsolutePath(); protectedFile=false; state=defaults();
-        if (Files.notExists(file)) return;
+        if(Files.notExists(file,LinkOption.NOFOLLOW_LINKS))return;
         try {
-            if (!Files.isRegularFile(file) || Files.size(file)>FILE_LIMIT) throw new IOException("invalid configuration size");
-            Properties p=new Properties();
-            try(Reader r=Files.newBufferedReader(file, StandardCharsets.UTF_8)) { p.load(r); }
-            state=decode(p);
+            State valid=decodeBytes(readConfig(file));
+            if(!isEditable(file)){protect(file,valid,"Configuration is read-only. Settings changes are disabled.");return;}
+            state=valid;
         } catch (IOException|RuntimeException e) {
-            State safe=defaults(); safe.enabled=false; state=safe; protectedFile=true;
-            Logger.getLogger("MentalityGM").warning("Settings file could not be loaded. Outlines and writing are disabled; your file has been preserved.");
+            protect(file,null,"Settings file could not be loaded. Outlines and writing are disabled; your file has been preserved.");
         }
     }
 
@@ -447,7 +538,7 @@ public final class Settings {
             q.players.forEach((k,v)->p.setProperty(pre+"player."+k,value(v)));
             q.mobs.forEach((k,v)->p.setProperty(pre+"mob."+k,value(v)));
         }
-        Path dir=file.getParent(); Files.createDirectories(dir); Path temp=Files.createTempFile(dir,"mentalitygl-", ".tmp");
+        Path dir=file.getParent(); Files.createDirectories(dir); Path temp=Files.createTempFile(dir,"mentalitygm-", ".tmp");
         try {
             try(Writer w=Files.newBufferedWriter(temp,StandardCharsets.UTF_8)) {p.store(w,"MentalityGM / format 1");}
             if(Files.size(temp)>FILE_LIMIT) throw new IOException("configuration too large");

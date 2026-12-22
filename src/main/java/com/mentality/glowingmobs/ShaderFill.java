@@ -52,10 +52,10 @@ public final class ShaderFill {
         final var previous=hidden;hidden=null;
         try{
             MinecraftClient client=MinecraftClient.getInstance();
-            int rgb=MentalityGL.outlineColor(client,e);
+            int rgb=MentalityGM.outlineColor(client,e);
             if(rgb<0){original.accept(provider);return;}
             CullingCompat.selected(e);
-            Hidden selectedHidden=e instanceof LivingEntity living && MentalityGL.allowHidden(living)
+            Hidden selectedHidden=e instanceof LivingEntity living && MentalityGM.allowHidden(living)
                 && living.isInvisibleTo(client.player)?new Hidden(living,rgb):null;
             hidden=selectedHidden;
             original.accept(layer->{

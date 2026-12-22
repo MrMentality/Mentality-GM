@@ -15,7 +15,7 @@ import static com.mentality.glowingmobs.Settings.Kind.*;
 class SettingsTest {
     @TempDir Path temp;
     Path file;
-    @BeforeEach void fresh() {file=temp.resolve("mentalitygl.properties");Settings.load(file);}
+    @BeforeEach void fresh() {file=temp.resolve("mentalitygm.properties");Settings.load(file);}
     private static int colorAtDistance(String id,String nick,String category,boolean multiplayer,double x,String address) {
         return Settings.color(id,nick,category,multiplayer,address,0,0,0,x,0,0);
     }

@@ -33,7 +33,11 @@ def check_sources(tag):
     return version
 
 def validate_meta(meta, version):
-    check(meta.get("id") == "mentalitygl" and meta.get("name") == "MentalityGM" and
+    check(meta.get("id") == "mentalitygm" and meta.get("name") == "MentalityGM" and
+          meta.get("entrypoints", {}).get("client") == ["com.mentality.glowingmobs.MentalityGM"] and
+          meta.get("icon") == "assets/mentalitygm/icon.png" and
+          meta.get("breaks") and all(rule == "*" for rule in meta["breaks"].values()) and
+          meta.get("mixins") == [{"config": "mentalitygm.client.mixins.json", "environment": "client"}] and
           meta.get("version") == version and meta.get("license") == "GPL-3.0-only" and
           meta.get("environment") == "client" and meta.get("depends", {}).get("minecraft") == "1.20.1",
           "Unexpected Minecraft, identity, version, side or license metadata")
@@ -48,10 +52,22 @@ def stage(version, directory):
     with zipfile.ZipFile(source) as jar:
         check(jar.testzip() is None, "Damaged production JAR")
         names = jar.namelist()
-        check(len(names) == len(set(names)) and "com/mentality/glowingmobs/MentalityGL.class" in names
+        check(len(names) == len(set(names)) and "com/mentality/glowingmobs/MentalityGM.class" in names
               and not any(x.endswith(".java") for x in names), "Not the compiled binary")
         meta = json.loads(jar.read("fabric.mod.json"))
         validate_meta(meta, version)
+        mixin = json.loads(jar.read(meta["mixins"][0]["config"]))
+        check(mixin.get("package") == "com.mentality.glowingmobs.mixin" and mixin.get("client") and
+              all("com/mentality/glowingmobs/mixin/" + x + ".class" in names for x in mixin["client"]),
+              "Missing packaged client mixins")
+        languages = [json.loads(jar.read("assets/mentalitygm/lang/" + lang + ".json")) for lang in ("en_us", "ru_ru")]
+        check(meta["icon"] in names and set(languages[0]) == set(languages[1]) and languages[0] and
+              all(key.startswith(("mentalitygm.", "key.mentalitygm.")) or
+                  key in {"category.mentalitygm", "key.categories.mentalitygm"} for key in languages[0]),
+              "Missing or inconsistent client resources")
+        # No retired mod IDs in any published entry path, including stray old classes/resources.
+        check(not any(retired.casefold() in entry.casefold() for retired in meta.get("breaks", {})
+                      for entry in names), "A retired mod ID survived in a JAR entry name")
         check(jar.read("LICENSE") == (ROOT / "LICENSE").read_bytes(), "Missing or differing package license")
         check(meta.get("jars") == [{"file": nested_path}]
               and [x for x in names if x.endswith(".jar")] == [nested_path]

@@ -13,7 +13,7 @@ class HealthRangeSettingsTest {
     @TempDir Path temp;
     private static boolean health(double x,double y,double z){return Settings.healthIncludes(0,0,0,x,y,z);}
     private static boolean name(double x,double y,double z){return Settings.labelIncludes(0,0,0,x,y,z);}
-    private Path fresh(){Path f=temp.resolve("mentalitygl.properties");Settings.load(f);return f;}
+    private Path fresh(){Path f=temp.resolve("mentalitygm.properties");Settings.load(f);return f;}
 
     @Test void linkedLegacyConfigPreservesEveryByteAndInheritsEffectiveRangeNotToggle() throws Exception {
         Path f=fresh();assertFalse(Files.exists(f));

@@ -11,12 +11,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(RenderPhase.class)
 abstract class RenderPhaseMixin {
     @Inject(method = "method_34556", at = @At("RETURN"), require = 0)
-    private static void mentalitygl$beginOutlineTarget(CallbackInfo ci) {
+    private static void mentalitygm$beginOutlineTarget(CallbackInfo ci) {
         RenderCompatibility.setOutlinePhase(true);
     }
 
     @Inject(method = "method_23524", at = @At("HEAD"), require = 0)
-    private static void mentalitygl$endOutlineTarget(CallbackInfo ci) {
+    private static void mentalitygm$endOutlineTarget(CallbackInfo ci) {
         RenderCompatibility.setOutlinePhase(false);
     }
 }

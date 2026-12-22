@@ -26,7 +26,7 @@ final class DeskColorEditor extends Screen {
         super(title);this.parent=parent;this.save=save;model.reset(rgb);draft=hex(rgb);
     }
     private static String hex(int rgb){return String.format(Locale.ROOT,"#%06X",rgb);}
-    private static Text t(String k){return Text.translatable("mentalitygl.ui."+k);}
+    private static Text t(String k){return Text.translatable("mentalitygm.ui."+k);}
     @Override public boolean shouldPause(){return false;}
     @Override public void close(){if(client!=null)client.setScreen(parent);}
     private DeskControl button(int xx,int yy,int ww,int hh,Text label,Runnable action){

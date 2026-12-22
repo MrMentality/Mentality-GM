@@ -16,7 +16,7 @@ class InvisibleStyleSettingsTest {
         assertFalse(Settings.invisibleNameSuffix()); assertEquals(0xB88BFF,Settings.invisibleColor());
     }
     @Test void newAnd051FilesDoNotSilentlyEnableFeaturesOrLoseMobOptIn() throws Exception {
-        Path f=temp.resolve("mentalitygl.properties");Settings.load(f);assertNewDefaults();
+        Path f=temp.resolve("mentalitygm.properties");Settings.load(f);assertNewDefaults();
         assertFalse(Settings.showInvisibleMobs());assertFalse(Files.exists(f));
         Settings.select(4);Settings.rule(Settings.Kind.PLAYER,"Alex",0x235678);
         Settings.showInvisibleMobs(true);Settings.allowServer("example.test",true);
@@ -28,7 +28,7 @@ class InvisibleStyleSettingsTest {
         assertEquals(0x235678,Settings.rule(Settings.Kind.PLAYER,"Alex"));
     }
     @Test void editingColorDoesNotChangeSelectionOrOptInAndOtherFieldsRoundTripIndependently() throws Exception {
-        Path f=temp.resolve("mentalitygl.properties");Settings.load(f);
+        Path f=temp.resolve("mentalitygm.properties");Settings.load(f);
         Settings.rule(Settings.Kind.PLAYER,"Alex",0x235678);Settings.invisibleColor(0xA1B2C3);
         assertFalse(Settings.showInvisibleMobs());assertFalse(Settings.showInvisiblePlayers());assertFalse(Settings.invisibleColorEnabled());
         Settings.invisibleNameSuffix(true);assertFalse(Settings.showNames());  // suffix cannot enable name labels
@@ -41,7 +41,7 @@ class InvisibleStyleSettingsTest {
         assertTrue(Settings.showNames());assertEquals(0xA1B2C3,Settings.invisibleColor());
     }
     @Test void invalidStyleIsNeverInterpretedAsPermission() throws Exception {
-        Path f=temp.resolve("mentalitygl.properties");Settings.load(f);Settings.showInvisiblePlayers(true);
+        Path f=temp.resolve("mentalitygm.properties");Settings.load(f);Settings.showInvisiblePlayers(true);
         assertThrows(IllegalArgumentException.class,()->Settings.invisibleColor(-1));
         assertThrows(IllegalArgumentException.class,()->Settings.invisibleColor(0x1000000));
         String valid=Files.readString(f);

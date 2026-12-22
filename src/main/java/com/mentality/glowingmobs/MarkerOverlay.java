@@ -68,7 +68,7 @@ public final class MarkerOverlay {
             // Do not suppress a vanilla name for an anchor the HUD would clip at its margins.
             if(!onScreen(Math.round(clip.x*client.getWindow().getScaledWidth()),Math.round(clip.y*client.getWindow().getScaledHeight()),
                     client.getWindow().getScaledWidth(),client.getWindow().getScaledHeight()))continue;
-            int color=MentalityGL.selectedColor(client,entity);
+            int color=MentalityGM.selectedColor(client,entity);
             if(color<0)continue;
             String name=(channels&HudChannels.NAME)!=0 ? entity.getName().getString():null;
             if(name!=null && name.codePointCount(0,name.length())>80)name=name.substring(0,name.offsetByCodePoints(0,80));
@@ -113,7 +113,7 @@ public final class MarkerOverlay {
     }
 
     public static int nativeColor(MinecraftClient client, Entity entity) {
-        return useMarkers || Settings.displayMode() == Settings.DisplayMode.SHADER ? -1 : MentalityGL.outlineColor(client, entity);
+        return useMarkers || Settings.displayMode() == Settings.DisplayMode.SHADER ? -1 : MentalityGM.outlineColor(client, entity);
     }
 
     public static void recordNativeOutline() {
@@ -152,7 +152,7 @@ public final class MarkerOverlay {
             if(target==null)continue;
             drawable[i]=HudChannels.live(m.channels(),m.uuid(),target.getUuid(),!target.isRemoved() && target.isAlive() && !target.isSpectator());
             if((drawable[i]&HudChannels.NAME)==0)continue;
-            String suffix=m.invisibleSuffix()?I18n.translate("mentalitygl.ui.invisible.suffix"):"";
+            String suffix=m.invisibleSuffix()?I18n.translate("mentalitygm.ui.invisible.suffix"):"";
             String text=HighlightLabel.fit(m.name(),suffix,width,font::getWidth,font::trimToWidth);
             int tw=font.getWidth(text), left=Math.max(2,Math.min(width-tw-2,x-tw/2));
             int top=Math.max(1,y-font.fontHeight-((m.channels()&HudChannels.MARKER)!=0?6:1));

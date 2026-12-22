@@ -20,7 +20,7 @@ abstract class EntityLabelMixin {
         if (original.call(entity,x,y,z)) return true;
         com.mentality.glowingmobs.Settings.DisplayMode mode=com.mentality.glowingmobs.Settings.displayMode();
         return mode!=com.mentality.glowingmobs.Settings.DisplayMode.MARKER
-            && com.mentality.glowingmobs.MentalityGL.outlineColor(net.minecraft.client.MinecraftClient.getInstance(),entity)>=0;
+            && com.mentality.glowingmobs.MentalityGM.outlineColor(net.minecraft.client.MinecraftClient.getInstance(),entity)>=0;
     }
 
     @Inject(method="renderLabelIfPresent",at=@At("HEAD"),cancellable=true)
