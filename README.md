@@ -10,8 +10,8 @@
 ![Fabric](https://img.shields.io/badge/Loader-Fabric-DBB68B?style=flat-square)
 ![Client-side](https://img.shields.io/badge/Side-Client-CAB6FF?style=flat-square)
 [![License](https://img.shields.io/badge/License-GPL--3.0--only-62748D?style=flat-square)](LICENSE)
-[![GitHub Releases](https://img.shields.io/github/v/release/sqwiziiy/MentalityGM?style=flat-square&logo=github&label=Release)](https://github.com/sqwiziiy/MentalityGM/releases)
-[![Build](https://github.com/sqwiziiy/MentalityGM/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/sqwiziiy/MentalityGM/actions/workflows/release.yml)
+[![GitHub Releases](https://img.shields.io/github/v/release/MrMentality/MentalityGM?style=flat-square&logo=github&label=Release)](https://github.com/MrMentality/MentalityGM/releases)
+[![Build](https://github.com/MrMentality/MentalityGM/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/MrMentality/MentalityGM/actions/workflows/release.yml)
 
 </div>
 
